@@ -799,3 +799,114 @@ valuable there.
 정책 시각: 긍정 10개, 비판 9개 이슈에 붙임
 표본 729건 → 이슈 312개 (LH 관련 97개, 정책 12개), 키워드 ['LH', '청약·분양', '재건축·재개발', '신도시·택지', '공공임대', '주택공급', '전월세', '도시재생']
 국토부 보도자료: 새로 4건, 총 29건
+warning: in the working copy of 'data/logs/pc-run.log', LF will be replaced by CRLF the next time Git touches it
+[main 61d64ca] news collect (PC) 2026-11-05
+ 6 files changed, 213 insertions(+), 2 deletions(-)
+ create mode 100644 data/days/2026-11-05.js
+ create mode 100644 data/logs/2026-11-05.log
+To https://github.com/yeinchoi-PNU/LH-news.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/yeinchoi-PNU/LH-news.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+===== 2026-11-05 10:27:43.14 end ===== 
+ 
+===== 2026-11-06 18:45:29.62 start ===== 
+From https://github.com/yeinchoi-PNU/LH-news
+   5966885..1577ead  main       -> origin/main
+fatal: It seems that there is already a rebase-merge directory, and
+I wonder if you are in the middle of another rebase.  If that is the
+case, please try
+	git rebase (--continue | --abort | --skip)
+If that is not the case, please
+	rm -fr ".git/rebase-merge"
+and run me again.  I am stopping in case you still have something
+valuable there.
+
+ 
+===== 2026-11-07 14:02:03.53 start ===== 
+fatal: unable to access 'https://github.com/yeinchoi-PNU/LH-news.git/': Could not resolve host: github.com
+ 
+===== 2026-11-08 23:42:50.35 start ===== 
+From https://github.com/yeinchoi-PNU/LH-news
+   1577ead..81025d0  main       -> origin/main
+fatal: It seems that there is already a rebase-merge directory, and
+I wonder if you are in the middle of another rebase.  If that is the
+case, please try
+	git rebase (--continue | --abort | --skip)
+If that is not the case, please
+	rm -fr ".git/rebase-merge"
+and run me again.  I am stopping in case you still have something
+valuable there.
+
+=== 2026-11-08 수집 시작 (오늘, pc) ===
+  구글 · LH 기관 소식 / LH 한국토지주택공사: 13건
+  네이버 · LH 기관 소식 / LH 한국토지주택공사: 40건
+  구글 · LH 기관 소식 / LH 사장: 10건
+  네이버 · LH 기관 소식 / LH 사장: 24건
+  구글 · LH 기관 소식 / LH 공사 발표: 9건
+  네이버 · LH 기관 소식 / LH 공사 발표: 28건
+  구글 · 공공주택·임대 / 공공임대주택: 17건
+  네이버 · 공공주택·임대 / 공공임대주택: 44건
+  구글 · 공공주택·임대 / 공공분양: 22건
+  네이버 · 공공주택·임대 / 공공분양: 52건
+  구글 · 공공주택·임대 / 신혼희망타운: 5건
+  네이버 · 공공주택·임대 / 신혼희망타운: 10건
+  구글 · 공공주택·임대 / 매입임대: 6건
+  네이버 · 공공주택·임대 / 매입임대: 28건
+  구글 · 신도시·택지 / 3기 신도시: 25건
+  네이버 · 신도시·택지 / 3기 신도시: 24건
+  구글 · 신도시·택지 / 공공택지: 18건
+  네이버 · 신도시·택지 / 공공택지: 28건
+  구글 · 신도시·택지 / 신도시 착공: 3건
+  네이버 · 신도시·택지 / 신도시 착공: 26건
+  구글 · 부동산 정책 / 국토교통부 부동산 대책: 5건
+  네이버 · 부동산 정책 / 국토교통부 부동산 대책: 20건
+  구글 · 부동산 정책 / 주택공급 대책: 21건
+  네이버 · 부동산 정책 / 주택공급 대책: 20건
+  구글 · 부동산 정책 / 부동산 규제: 25건
+  네이버 · 부동산 정책 / 부동산 규제: 20건
+  구글 · 부동산 정책 / 주택 대출 규제: 18건
+  네이버 · 부동산 정책 / 주택 대출 규제: 28건
+  구글 · 부동산 정책 / 부동산 세제: 15건
+  네이버 · 부동산 정책 / 부동산 세제: 46건
+  구글 · 주거복지 / 주거복지: 28건
+  네이버 · 주거복지 / 주거복지: 32건
+  구글 · 주거복지 / 전세사기 피해: 8건
+  네이버 · 주거복지 / 전세사기 피해: 22건
+  구글 · 주거복지 / 청년 주거 지원: 8건
+  네이버 · 주거복지 / 청년 주거 지원: 36건
+  구글 · 도시재생·정비 / 도시재생 뉴딜: 5건
+  네이버 · 도시재생·정비 / 도시재생 뉴딜: 6건
+  구글 · 도시재생·정비 / 공공재개발: 26건
+  네이버 · 도시재생·정비 / 공공재개발: 40건
+  구글 · 도시재생·정비 / 노후계획도시 정비: 5건
+  네이버 · 도시재생·정비 / 노후계획도시 정비: 28건
+  구글 · 사건·감사·안전 / LH 감사: 5건
+  네이버 · 사건·감사·안전 / LH 감사: 12건
+  구글 · 사건·감사·안전 / LH 부실시공: 0건
+  네이버 · 사건·감사·안전 / LH 부실시공: 0건
+  구글 · 사건·감사·안전 / 건설현장 사고 공공: 5건
+  네이버 · 사건·감사·안전 / 건설현장 사고 공공: 12건
+  구글 · 공공기관 경영 / 공공기관 경영평가: 10건
+  네이버 · 공공기관 경영 / 공공기관 경영평가: 10건
+  구글 · 공공기관 경영 / 공공기관 채용: 21건
+  네이버 · 공공기관 경영 / 공공기관 채용: 22건
+  구글 · 공공기관 경영 / 공기업 부채: 1건
+  네이버 · 공공기관 경영 / 공기업 부채: 10건
+  네이버 많이 본 뉴스: 399건 중 관련 19건
+수집 1021건 → 스팸·무관 기사 제외 후 742건
+  시각 pos: 서울 아파트 매물 석달 새 33%↑…집값 안정으로 이어질까 ← 핵심어 [집값 매물] 비판 [] 긍정 ['안정']
+  시각 neg: 서울 아파트 매물 석 달 새 33% 급증…집값 상승세 꺾이나 ← 핵심어 [집값 매물] 비판 ['안이'] 긍정 []
+  시각 pos: 서울 아파트 매물 33% 늘었지만…내년 봄 집값 안정 시험대 ← 핵심어 [집값 끄떡없] 비판 [] 긍정 ['안정']
+  시각 neg: 장동혁, 李 ‘집값 폭락’ 가짜뉴스 반박에 “언론이 일제히 비판하자 .. ← 핵심어 [일제히 대통령] 비판 ['비판', '지적', '폭락'] 긍정 []
+  시각 neg: 집값 못 잡고 세입자 고통만 늘었다 ← 핵심어 [매물 늘었다] 비판 ['급등'] 긍정 []
+  시각 pos: “더 이상 안 오른다”…매물 30% 쌓이자 “집값 과열 잡았다”는 국토. ← 핵심어 [매물 늘었다] 비판 [] 긍정 ['안정']
+  시각 neg: 오세훈 “국토부, 남산 곤돌라를 주택 공급 협상 카드로 활용” ← 핵심어 [국토부 곤돌라] 비판 ['비판'] 긍정 ['해소']
+  시각 pos: 대구시, 재개발·재건축 사업 문턱 낮춘다…정비사업 지원체계 전면 강... ← 핵심어 [재개발 낮춘다] 비판 [] 긍정 ['지원']
+  시각 neg: 與, 부동산 세제·공급 대책 속도전…불안한 민심 챙긴다 ← 핵심어 [챙긴다 속도전] 비판 ['불안'] 긍정 []
+정책 시각: 긍정 4개, 비판 5개 이슈에 붙임
+표본 338건 → 이슈 211개 (LH 관련 57개, 정책 12개), 키워드 ['LH', '신도시·택지', '청약·분양', '주택공급', '집값', '국토부', '노후계획도시', '주거복지']
+국토부 보도자료: 새로 5건, 총 34건
