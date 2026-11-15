@@ -1320,3 +1320,109 @@ valuable there.
 정책 시각: 긍정 10개, 비판 8개 이슈에 붙임
 표본 817건 → 이슈 294개 (LH 관련 90개, 정책 12개), 키워드 ['LH', '신도시·택지', '공공임대', '재건축·재개발', '전세사기', '청약·분양', '유관기관', '도시재생']
 국토부 보도자료: 새로 4건, 총 43건
+warning: in the working copy of 'data/logs/pc-run.log', LF will be replaced by CRLF the next time Git touches it
+[main ace86e9] news collect (PC) 2026-11-13
+ 6 files changed, 219 insertions(+), 2 deletions(-)
+ create mode 100644 data/days/2026-11-13.js
+ create mode 100644 data/logs/2026-11-13.log
+To https://github.com/yeinchoi-PNU/LH-news.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/yeinchoi-PNU/LH-news.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+===== 2026-11-13  9:25:13.49 end ===== 
+ 
+===== 2026-11-14 23:49:42.04 start ===== 
+From https://github.com/yeinchoi-PNU/LH-news
+   793e2c3..ea58088  main       -> origin/main
+fatal: It seems that there is already a rebase-merge directory, and
+I wonder if you are in the middle of another rebase.  If that is the
+case, please try
+	git rebase (--continue | --abort | --skip)
+If that is not the case, please
+	rm -fr ".git/rebase-merge"
+and run me again.  I am stopping in case you still have something
+valuable there.
+
+ 
+===== 2026-11-15 10:34:16.37 start ===== 
+From https://github.com/yeinchoi-PNU/LH-news
+   ea58088..3d6a234  main       -> origin/main
+fatal: It seems that there is already a rebase-merge directory, and
+I wonder if you are in the middle of another rebase.  If that is the
+case, please try
+	git rebase (--continue | --abort | --skip)
+If that is not the case, please
+	rm -fr ".git/rebase-merge"
+and run me again.  I am stopping in case you still have something
+valuable there.
+
+=== 2026-11-15 수집 시작 (오늘, pc) ===
+  구글 · LH 기관 소식 / LH 한국토지주택공사: 14건
+  네이버 · LH 기관 소식 / LH 한국토지주택공사: 28건
+  구글 · LH 기관 소식 / LH 사장: 6건
+  네이버 · LH 기관 소식 / LH 사장: 28건
+  구글 · LH 기관 소식 / LH 공사 발표: 3건
+  네이버 · LH 기관 소식 / LH 공사 발표: 18건
+  구글 · 공공주택·임대 / 공공임대주택: 14건
+  네이버 · 공공주택·임대 / 공공임대주택: 46건
+  구글 · 공공주택·임대 / 공공분양: 23건
+  네이버 · 공공주택·임대 / 공공분양: 42건
+  구글 · 공공주택·임대 / 신혼희망타운: 2건
+  네이버 · 공공주택·임대 / 신혼희망타운: 4건
+  구글 · 공공주택·임대 / 매입임대: 6건
+  네이버 · 공공주택·임대 / 매입임대: 30건
+  구글 · 신도시·택지 / 3기 신도시: 23건
+  네이버 · 신도시·택지 / 3기 신도시: 34건
+  구글 · 신도시·택지 / 공공택지: 9건
+  네이버 · 신도시·택지 / 공공택지: 28건
+  구글 · 신도시·택지 / 신도시 착공: 2건
+  네이버 · 신도시·택지 / 신도시 착공: 16건
+  구글 · 부동산 정책 / 국토교통부 부동산 대책: 9건
+  네이버 · 부동산 정책 / 국토교통부 부동산 대책: 18건
+  구글 · 부동산 정책 / 주택공급 대책: 17건
+  네이버 · 부동산 정책 / 주택공급 대책: 36건
+  구글 · 부동산 정책 / 부동산 규제: 24건
+  네이버 · 부동산 정책 / 부동산 규제: 28건
+  구글 · 부동산 정책 / 주택 대출 규제: 16건
+  네이버 · 부동산 정책 / 주택 대출 규제: 20건
+  구글 · 부동산 정책 / 부동산 세제: 12건
+  네이버 · 부동산 정책 / 부동산 세제: 26건
+  구글 · 주거복지 / 주거복지: 26건
+  네이버 · 주거복지 / 주거복지: 38건
+  구글 · 주거복지 / 전세사기 피해: 17건
+  네이버 · 주거복지 / 전세사기 피해: 52건
+  구글 · 주거복지 / 청년 주거 지원: 19건
+  네이버 · 주거복지 / 청년 주거 지원: 32건
+  구글 · 도시재생·정비 / 도시재생 뉴딜: 0건
+  네이버 · 도시재생·정비 / 도시재생 뉴딜: 2건
+  구글 · 도시재생·정비 / 공공재개발: 17건
+  네이버 · 도시재생·정비 / 공공재개발: 32건
+  구글 · 도시재생·정비 / 노후계획도시 정비: 3건
+  네이버 · 도시재생·정비 / 노후계획도시 정비: 20건
+  구글 · 사건·감사·안전 / LH 감사: 2건
+  네이버 · 사건·감사·안전 / LH 감사: 12건
+  구글 · 사건·감사·안전 / LH 부실시공: 0건
+  네이버 · 사건·감사·안전 / LH 부실시공: 0건
+  구글 · 사건·감사·안전 / 건설현장 사고 공공: 1건
+  네이버 · 사건·감사·안전 / 건설현장 사고 공공: 4건
+  구글 · 공공기관 경영 / 공공기관 경영평가: 10건
+  네이버 · 공공기관 경영 / 공공기관 경영평가: 6건
+  구글 · 공공기관 경영 / 공공기관 채용: 9건
+  네이버 · 공공기관 경영 / 공공기관 채용: 20건
+  구글 · 공공기관 경영 / 공기업 부채: 6건
+  네이버 · 공공기관 경영 / 공기업 부채: 28건
+  네이버 많이 본 뉴스: 401건 중 관련 12건
+수집 950건 → 스팸·무관 기사 제외 후 652건
+  시각 neg: 강남 분양 때마다 ‘수십억 로또’…이익 환수도 딜레마 ← 핵심어 [청약자 강남] 비판 ['논란'] 긍정 []
+  시각 pos: 수광선 추진에 '강남 접근성' 기대 커지는 경기 광주…제일건설 '제일풍. ← 핵심어 [청약자 강남] 비판 [] 긍정 ['기대', '개선']
+  시각 pos: 대전도시공사, 임대주택 5대 범죄 46% 줄였다…범죄예방대상 수상 ← 핵심어 [대전도시공사 표창] 비판 [] 긍정 ['개선']
+  시각 neg: 이기형 김포시장, 김포아라 공공주택지구 발표에 강한 유감..."선교통·. ← 핵심어 [선교통 후입주] 비판 ['실효성'] 긍정 []
+  시각 neg: 황운하 의원, 공공분양가 산정 기준 강화 법안 발의 ← 핵심어 [황운하 의원] 비판 ['안이'] 긍정 []
+  시각 neg: "살던 집에서 쫓겨날 판"…1주택 은퇴자까지 덮친 종부세 공포 ← 핵심어 [종부세 쫓겨날] 비판 ['논란', '갈등'] 긍정 []
+  시각 neg: 대전시의회 산건위, 빈집 1321호 정비와 스마트시티 259억 원 사후관 ← 핵심어 [대전시의회 교통량] 비판 ['심각'] 긍정 []
+정책 시각: 긍정 2개, 비판 5개 이슈에 붙임
+표본 272건 → 이슈 153개 (LH 관련 48개, 정책 12개), 키워드 ['LH', '신도시·택지', '청약·분양', '집값', '청년·신혼', '전월세', '주거복지', '국토부']
+국토부 보도자료: 새로 1건, 총 44건
