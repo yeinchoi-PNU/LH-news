@@ -4,6 +4,7 @@
 # 3) '화제도' 점수로 중요한 이슈를 고르고
 # 4) 주요 키워드와 새로 떠오른 단어를 골라 data/days/날짜.js 파일로 저장합니다.
 # 5) 국토교통부 보도자료도 함께 모아 data/policies.js 에 쌓습니다.
+# 6) 연구원 채용 공고(jobs.py)도 함께 모아 data/jobs.js 에 쌓습니다.
 # 파이썬 기본 기능만 사용하므로 따로 설치할 것이 없습니다.
 #
 # 실행 방법
@@ -845,6 +846,11 @@ def main(arg=""):
             update_policies()
         except Exception as e:
             log(f"  ! 국토부 보도자료 실패: {e}")
+        try:
+            import jobs   # 연구원 채용 공고 (jobs.py)
+            jobs.update_jobs()
+        except Exception as e:
+            log(f"  ! 연구원 채용 공고 실패: {e}")
     rebuild_index()
 
     log_path = DATA / "logs" / f"{today}.log"

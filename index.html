@@ -110,6 +110,9 @@
     border-radius: 999px; padding: 4px 12px; cursor: pointer;
   }
   .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  a.chip { text-decoration: none; }
+  .chip.ask { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .chip.ask.on { background: var(--accent-soft); color: var(--accent); }
   .words { display: flex; flex-wrap: wrap; gap: 6px; }
   .word {
     border: 0; font: inherit; font-size: 13px; cursor: pointer;
@@ -149,6 +152,7 @@
       <button class="tab" data-view="policy">부동산 정책</button>
       <button class="tab" data-view="list">전체 기사</button>
       <button class="tab" data-view="molit">국토부 보도자료</button>
+      <button class="tab" data-view="jobs">연구원 채용</button>
       <button class="tab" data-view="scrap">★ 스크랩·메모</button>
       <button class="tab" data-view="tip">TIP</button>
     </nav>
@@ -269,6 +273,37 @@
     <section class="list" id="list"></section>
   </div>
 
+  <!-- 연구원 채용 -->
+  <div id="jobsView" hidden>
+    <div class="tools">
+      <input id="jsearch" type="search" placeholder="기관·제목·채용분야 검색 (예: 국토연구원, 위촉연구원, 세종)">
+      <select id="jsort">
+        <option value="score">적합도순</option>
+        <option value="end">마감 임박순</option>
+        <option value="posted">최근 등록순</option>
+      </select>
+    </div>
+    <div class="cats" id="jscope"></div>
+    <div class="cats" id="jopts"></div>
+    <section class="list" id="jlist"></section>
+    <section class="box" style="margin-top:14px">
+      <h2>직접 확인할 지방연구원</h2>
+      <p class="desc">사이트가 자동 수집을 막아 두었거나 보안 인증서 문제로 자동 접속이 안 되는 곳이에요. 눌러서 채용 게시판을 직접 보세요.</p>
+      <div class="cats" id="jmanual" style="margin:0"></div>
+    </section>
+    <section class="box">
+      <details class="how">
+        <summary>수집·적합도 기준 보기</summary>
+        <ol>
+          <li><b>어디서</b> · 공공기관 채용정보시스템(잡알리오)에서 표준직무가 ‘연구’이거나 근무분야가 ‘연구직’인 진행중 공고를 매일 아침 모으고, 공고마다 상세 페이지의 학력·고용형태·근무지·채용분야·응시자격을 읽습니다.</li>
+          <li><b>지방연구원</b> · 잡알리오에 없는 시·도 연구원 12곳(서울·경기·인천·부산·광주·대전·강원·충북·충남·전북·경남·제주)의 홈페이지 채용 게시판에서 최근 45일 안에 올라온 채용 글을 모읍니다(합격자 발표·안내 글은 뺌). 고용형태는 제목, 학력은 본문을 보고 짐작한 값이라 ‘제목 기준’·‘본문 기준’으로 표시합니다. 마감일을 본문에서 찾지 못하면 올라온 지 21일 안까지 진행중으로 봅니다.</li>
+          <li><b>적합도</b> = 관심 분야 단어(제목·채용분야에 있으면 단어마다 2점, 응시자격에만 있으면 0.5점, 최대 6점) + 관심 기관 3점 + 정규직·무기계약직 1점 − 내 학력으로 지원할 수 없으면 2점</li>
+          <li id="jcrit"></li>
+        </ol>
+      </details>
+    </section>
+  </div>
+
   <!-- 국토부 보도자료 -->
   <div id="molitView" hidden>
     <div class="tools">
@@ -282,12 +317,16 @@
 <!-- collect.py 가 만든 데이터: 날짜 목록과 국토부 보도자료 (날짜별 기사는 필요할 때 불러옵니다) -->
 <script src="data/index.js"></script>
 <script src="data/policies.js"></script>
+<script src="data/jobs.js"></script>
+<script src="data/research.js"></script>
 <script>
   const INDEX = window.NEWS_INDEX || [];
   const POLICIES = window.POLICIES || [];
+  const JOBS = window.JOBS || { jobs: [], criteria: {} };
   const CATEGORIES = ["LH 기관 소식", "공공주택·임대", "신도시·택지", "부동산 정책", "주거복지", "도시재생·정비", "사건·감사·안전", "공공기관 경영"];
   const dates = INDEX.map(d => d.date).sort();
-  const state = { view: "brief", date: dates[dates.length - 1], cat: "전체", q: "", days: 7, pq: "", pfield: "전체" };
+  const state = { view: "brief", date: dates[dates.length - 1], cat: "전체", q: "", days: 7, pq: "", pfield: "전체",
+    jq: "", jsort: "score", jscope: "추천", jopt: { edu: true, regular: false, open: true, noReplace: false } };
 
   // 날짜별 파일(data/days/날짜.js)을 필요할 때 불러옵니다.
   const dayCache = {};
@@ -515,6 +554,144 @@
     $("updated").textContent = `국토교통부 보도자료 중 주택·토지·건설·도시 관련 ${POLICIES.length}건`;
   }
 
+  // ── 연구원 채용 ──
+  const TODAY = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
+  function dday(end) {
+    if (!end) return "";
+    const n = Math.round((new Date(end + "T00:00:00") - new Date(TODAY + "T00:00:00")) / 864e5);
+    return n < 0 ? "마감" : n === 0 ? "오늘 마감" : `D-${n}`;
+  }
+  const JOB_SCOPES = {
+    "추천": j => j.score >= 3,
+    "관심 기관": j => j.fav,
+    "관심 분야": j => (j.head_fields || []).length > 0,
+    "지방연구원": j => isLocal(j),
+    "전체": () => true,
+  };
+  const isLocal = j => (j.via || []).includes("지방연구원 게시판");
+  // 마감일을 못 찾은 공고는 올라온 지 21일 안이면 아직 진행중으로 봅니다.
+  const OPEN_GUESS_DAYS = 21;
+  function isOpen(j) {
+    if (j.end) return j.end >= TODAY;
+    if (!j.posted) return true;
+    return (new Date(TODAY + "T00:00:00") - new Date(j.posted + "T00:00:00")) / 864e5 <= OPEN_GUESS_DAYS;
+  }
+  const JOB_OPTS = {
+    edu: ["내 학력으로 지원 가능", j => j.edu_ok],
+    regular: ["정규직·무기계약직만", j => /(^|[^비])정규직|무기계약/.test(j.type || "")],
+    open: ["마감 지난 공고 숨기기", isOpen],
+    noReplace: ["대체인력 공고 빼기", j => !j.replace],
+  };
+
+  // ── 부서 작업물 찾기 ──
+  // 내 PC(serve.py, localhost)에서는 누르면 바로 찾아서 보여주고,
+  // GitHub 사이트에서는 '[조사]' 요청 글을 남겨 다음 PC 수집 때 처리합니다.
+  const REPO = "yeinchoi-PNU/LH-news";
+  const RESEARCH = window.RESEARCH || {};
+  const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const asked = load("lh-asked");   // { 공고 링크: 요청한 날짜 } (GitHub 사이트에서만 씀)
+  const busy = {};                  // 지금 찾는 중인 공고
+  function issueURL(j) {
+    const title = `[조사] ${j.org} · ${j.title}`.slice(0, 120);
+    const body = `공고 링크: ${j.link}
+기관: ${j.org}
+제목: ${j.title}
+채용분야·부서: ${(j.positions || []).join(" / ") || "-"}
+
+LH 취업 이슈노트의 '부서 작업물 찾기' 버튼으로 만든 요청이에요.
+초록색 Submit 버튼을 누르면 다음 PC 수집(매일 오전 8시) 때 찾아서 사이트에 붙입니다.`;
+    return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  }
+  function researchHTML(r) {
+    if (r.status !== "ok") return `<div class="meta" style="margin-top:6px">ⓘ ${esc(r.message || "찾지 못했어요")}</div>`;
+    const works = (r.works || []).map(w => `<li><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.title)}</a>
+      <span class="meta">${esc(w.kind)} · ${esc(w.date)} · ${esc(w.writer)}${w.duty ? ` (${esc(w.duty)})` : ""}</span></li>`).join("");
+    return `<details class="others research" open><summary>📚 ${esc(r.dept)} 작업물 · ${esc(r.date.slice(5))} 찾음</summary>
+      <div class="meta" style="margin:6px 0 2px">${r.how === "공고 내용과 비슷한 부서"
+        ? "⚠ 공고에 부서 이름이 없어 채용분야와 소개 글이 가장 비슷한 부서로 짐작했어요 · " : ""}부서 ${r.staff}명${(r.keywords || []).length ? ` · 주로 하는 일: ${esc(r.keywords.join(", "))}` : ""}</div>
+      <ul>${works || `<li class="meta">최근 발간물에서 이 부서 사람이 책임 연구자인 작업물을 찾지 못했어요</li>`}</ul>
+      ${(r.duties || []).length ? `<details class="others"><summary>부서 사람들의 담당 업무 예시</summary><ul>${r.duties.map(d => `<li>${esc(d)}</li>`).join("")}</ul></details>` : ""}
+    </details>`;
+  }
+  function researchButtons(j) {
+    const r = RESEARCH[j.link];
+    if (busy[j.link]) return `<div class="meta" style="margin-top:6px">🔎 ${esc(j.org)} 조직도와 발간물에서 찾는 중…</div>`;
+    if (r) return researchHTML(r) + (LOCAL ? `<div class="badges"><button class="chip" data-find="${esc(j.link)}">다시 찾기</button></div>` : "");
+    if (LOCAL) return `<div class="badges" style="margin-top:6px">
+      <button class="chip ask" data-find="${esc(j.link)}" title="조직도에서 이 공고 부서를 찾고, 그 부서 사람들이 쓴 최근 보고서 제목 3개를 가져옵니다">🔎 부서 작업물 찾기</button></div>`;
+    const done = asked[j.link];
+    return `<div class="badges" style="margin-top:6px">
+      <a class="chip ask" data-ask="${esc(j.link)}" target="_blank" rel="noopener" href="${issueURL(j)}"
+         title="GitHub에 요청 글을 남기면 다음 PC 수집 때 찾아서 붙입니다 (내 PC에서 open_site.bat 으로 열면 바로 찾아요)">🔎 부서 작업물 찾기</a>
+      ${done ? `<span class="meta">⏳ ${esc(done.slice(5))} 요청함 · 다음 PC 수집(오전 8시) 때 처리</span>` : ""}
+    </div>`;
+  }
+  async function findWork(link) {
+    busy[link] = true; render();
+    try {
+      const res = await fetch("/api/research", { method: "POST", headers: { "Content-Type": "application/json", "X-LH-News": "1" },
+                                                 body: JSON.stringify({ link }) });
+      RESEARCH[link] = await res.json();
+    } catch (e) {
+      RESEARCH[link] = { status: "error", message: "내 PC 서버에 연결하지 못했어요. open_site.bat 으로 열었는지 확인하세요." };
+    }
+    delete busy[link]; render();
+  }
+
+  function jobHTML(j) {
+    const d = dday(j.end);
+    const fields = (j.head_fields || []).map(w => `<span class="badge">${esc(w)}</span>`).join("");
+    const pos = (j.positions || []).length
+      ? `<details class="others"><summary>채용분야 ${j.positions.length}개</summary><ul>${j.positions.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>` : "";
+    return `<div class="item">
+      ${starBtn({ link: j.link, title: `[${j.org}] ${j.title}`, source: j.org, date: j.end })}
+      <div class="body">
+        <a href="${esc(j.link)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+        <div class="badges">
+          <span class="meta"><b>${esc(j.org)}</b> · ${esc(j.region || "근무지 미상")} · ${esc(j.type || "")} · 학력 ${esc(j.edu || "-")}${j.headcount ? " · " + esc(j.headcount) : ""}</span>
+        </div>
+        <div class="badges">
+          ${d ? `<span class="badge ${/D-[0-6]$|오늘/.test(d) ? "hot" : ""}">${d}</span>` : ""}
+          ${j.end ? `<span class="meta">${esc((j.start || "").slice(5))} ~ ${esc(j.end.slice(5))}</span>`
+                  : `<span class="meta">${esc((j.posted || "").slice(5))} 등록 · 마감일은 공고문 확인</span>`}
+          <span class="badge">${isLocal(j) ? "기관 게시판" : "잡알리오"}</span>
+          <span class="badge">적합도 ${j.score}</span>
+          ${j.fav ? `<span class="badge hot">관심 기관</span>` : ""}
+          ${fields}
+          ${j.edu_ok ? "" : `<span class="badge">박사 이상</span>`}
+          ${j.replace ? `<span class="badge">대체인력</span>` : ""}
+          ${j.found === TODAY ? `<span class="badge hot">NEW</span>` : ""}
+        </div>
+        ${pos}
+        ${researchButtons(j)}
+        ${stars[j.link] ? `<textarea class="memo" data-memo="${esc(j.link)}" rows="2" placeholder="지원 계획, 준비 서류, 마감 메모">${esc(memos[j.link] || "")}</textarea>` : ""}
+      </div>
+    </div>`;
+  }
+
+  function renderJobs() {
+    const all = JOBS.jobs || [];
+    const base = all.filter(j => Object.entries(state.jopt).every(([k, on]) => !on || JOB_OPTS[k][1](j))
+      && (!state.jq || [j.org, j.title, j.region, ...(j.positions || [])].join(" ").includes(state.jq)));
+    $("jscope").innerHTML = Object.keys(JOB_SCOPES).map(s =>
+      `<button class="chip ${s === state.jscope ? "on" : ""}" data-jscope="${esc(s)}">${esc(s)} ${base.filter(JOB_SCOPES[s]).length}</button>`).join("");
+    $("jopts").innerHTML = Object.entries(JOB_OPTS).map(([k, [label]]) =>
+      `<button class="chip ${state.jopt[k] ? "on" : ""}" data-jopt="${k}">${state.jopt[k] ? "✓ " : ""}${esc(label)}</button>`).join("");
+    const list = base.filter(JOB_SCOPES[state.jscope]);
+    const key = { score: (a, b) => b.score - a.score || (a.end || "9").localeCompare(b.end || "9"),
+                  end: (a, b) => (a.end || "9").localeCompare(b.end || "9"),
+                  posted: (a, b) => (b.posted || "").localeCompare(a.posted || "") }[state.jsort];
+    list.sort(key);
+    $("jlist").innerHTML = list.map(jobHTML).join("")
+      || `<div class="empty">조건에 맞는 공고가 없어요. 위에서 ‘전체’를 누르거나 조건을 풀어 보세요.</div>`;
+    $("jmanual").innerHTML = (JOBS.manual || []).map(m =>
+      `<a class="chip" href="${esc(m.link)}" target="_blank" rel="noopener" title="${esc(m.why)}">${esc(m.org)} ↗</a>`).join("");
+    const c = JOBS.criteria || {};
+    $("jcrit").innerHTML = `<b>지금 기준</b> (jobs.py 맨 위에서 고칩니다) · 관심 기관: ${esc((c.fav_orgs || []).join(", "))}<br>
+      관심 분야 단어: ${esc((c.field_words || []).join(", "))}<br>내 학력: ${esc((c.my_edu || []).join(", "))}`;
+    $("updated").textContent = `연구원 채용 공고 ${list.length}건 표시 · 저장 ${all.length}건 · ${JOBS.source || ""} · 수집 ${JOBS.updated || "-"}`;
+  }
+
   async function render(reload) {
     await draw(reload);
     markRead();
@@ -527,6 +704,7 @@
     $("policyView").hidden = state.view !== "policy";
     $("molitView").hidden = state.view !== "molit";
     $("tipView").hidden = state.view !== "tip";
+    $("jobsView").hidden = state.view !== "jobs";
     $("datenav").hidden = !["brief", "policy"].includes(state.view);
     const i = dates.indexOf(state.date);
     $("prev").disabled = i <= 0;
@@ -534,6 +712,7 @@
     if (state.view === "brief") return renderBrief();
     if (state.view === "policy") return renderPolicyNews();
     if (state.view === "molit") return renderPolicy();
+    if (state.view === "jobs") return renderJobs();
     if (state.view === "tip") { $("updated").textContent = ""; return; }
     if (state.view === "list" && (reload || !listArticles.length)) {
       $("list").innerHTML = `<div class="empty">기사를 불러오는 중…</div>`;
@@ -559,6 +738,16 @@
   $("period").onchange = e => { state.days = +e.target.value; render(true); };
   $("psearch").oninput = e => { state.pq = e.target.value.trim(); render(); };
   $("pfields").onclick = e => { const b = e.target.closest("[data-pfield]"); if (b) { state.pfield = b.dataset.pfield; render(); } };
+  $("jlist").addEventListener("click", async e => {
+    const a = e.target.closest("[data-ask]");
+    if (a) { asked[a.dataset.ask] = TODAY; save("lh-asked", asked); setTimeout(render, 300); return; }
+    const f = e.target.closest("[data-find]");
+    if (f) findWork(f.dataset.find);
+  });
+  $("jsearch").oninput = e => { state.jq = e.target.value.trim(); render(); };
+  $("jsort").onchange = e => { state.jsort = e.target.value; render(); };
+  $("jscope").onclick = e => { const b = e.target.closest("[data-jscope]"); if (b) { state.jscope = b.dataset.jscope; render(); } };
+  $("jopts").onclick = e => { const b = e.target.closest("[data-jopt]"); if (b) { state.jopt[b.dataset.jopt] = !state.jopt[b.dataset.jopt]; render(); } };
   $("terms").onclick = e => {
     const b = e.target.closest("[data-term]"); if (!b) return;
     state.view = "list"; state.cat = "전체"; state.q = b.dataset.term; $("search").value = state.q; render();

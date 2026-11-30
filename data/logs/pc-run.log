@@ -2082,3 +2082,18 @@ valuable there.
 연구원 채용(지방연구원 게시판 12곳): 최근 채용 글 23건, 새로 0건
 연구원 채용: 저장 70건
 11:41:59 [부서 작업물] 요청 0건 중 새로 찾을 것 0건
+warning: in the working copy of 'data/logs/pc-run.log', LF will be replaced by CRLF the next time Git touches it
+[main 1375ced] news collect (PC) 2026-11-30
+ 8 files changed, 213 insertions(+), 2 deletions(-)
+ create mode 100644 data/days/2026-11-30.js
+ create mode 100644 data/jobs.js
+ create mode 100644 data/logs/2026-11-30.log
+ create mode 100644 data/research.js
+To https://github.com/yeinchoi-PNU/LH-news.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/yeinchoi-PNU/LH-news.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+===== 2026-11-30 11:42:02.20 end ===== 
